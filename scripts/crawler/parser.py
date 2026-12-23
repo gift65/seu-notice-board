@@ -11,6 +11,8 @@ from bs4 import BeautifulSoup, Tag
 ARTICLE_PATH = re.compile(r"/(\d{4})/(\d{4})/c\d+a(\d+)/page\.htm$", re.I)
 DATE_TEXT = re.compile(r"(20\d{2})[-./年](\d{1,2})[-./月](\d{1,2})日?")
 NAVIGATION = {"查看更多", "更多", "下一页", "上一页", "尾页", "部门简介", "首页", "返回"}
+GENERIC_DETAIL_TITLES = {"通知公告", "新闻公告", "信息公开", "提示信息"}
+CAMPUS_ONLY_MARKERS = ("仅允许校内地址访问", "您当前ip并非校内地址", "您当前 IP 并非校内地址")
 FILE_PATH = re.compile(r"\.(?:pdf|docx?|xlsx?|pptx?|zip|rar|txt|csv)(?:$|\?)", re.I)
 
 
@@ -46,6 +48,11 @@ def normalize_url(url: str, base: str) -> str:
 def is_seu_or_wechat(url: str) -> bool:
     host = urlparse(url).hostname or ""
     return host == "seu.edu.cn" or host.endswith(".seu.edu.cn") or host == "mp.weixin.qq.com"
+
+
+def is_access_restricted(html: str) -> bool:
+    text = normalize_space(BeautifulSoup(html, "lxml").get_text(" ", strip=True))
+    return any(marker in text for marker in CAMPUS_ONLY_MARKERS)
 
 
 def canonical_article_url(url: str) -> str:
@@ -216,14 +223,14 @@ def parse_detail(html: str, page_url: str, fallback_title: str) -> tuple[str, st
     for selector in (".arti_title", "h1.detail-title", ".detail-title", "h1"):
         for node in soup.select(selector):
             candidate = clean_title(node.get_text(" ", strip=True))
-            if candidate and candidate not in {"通知公告", "新闻公告", "信息公开"}:
+            if candidate and candidate not in GENERIC_DETAIL_TITLES:
                 title = candidate
                 break
         if title:
             break
     if not title:
         document_title = clean_title(soup.title.get_text(" ", strip=True) if soup.title else "")
-        title = document_title if document_title not in {"通知公告", "新闻公告", "信息公开"} else ""
+        title = document_title if document_title not in GENERIC_DETAIL_TITLES else ""
     title = title or fallback_title
     metadata = " ".join(node.get_text(" ", strip=True) for selector in (".arti_metas", ".arti_info") for node in soup.select(selector))
     match = re.search(r"发布时间[：:]?\s*(20\d{2})[-./年](\d{1,2})[-./月](\d{1,2})", metadata or soup.get_text(" ", strip=True)[:5000])

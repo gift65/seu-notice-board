@@ -14,7 +14,7 @@ import yaml
 
 from .analysis import CATEGORY_DEFINITIONS, enhance_with_llm, plain_text, rule_analysis
 from .http import PoliteHttpClient, SourceError
-from .parser import ListedNotice, list_page_urls, parse_detail, parse_list
+from .parser import GENERIC_DETAIL_TITLES, ListedNotice, is_access_restricted, list_page_urls, parse_detail, parse_list
 
 
 def load_json(path: Path, default: Any) -> Any:
@@ -194,15 +194,21 @@ def run(project_root: Path) -> dict[str, Any]:
             if listed.key in deduplicated:
                 continue
             if listed.origin_url.startswith("https://mp.weixin.qq.com/"):
+                if not source.get("allow_external", True):
+                    warnings.append(f"外站链接跳过 {listed.origin_url}: {source['name']}仅保留学院官网原文")
+                    continue
                 notice = _external_notice(listed, generated_at)
             else:
                 signature = f"{listed.title}|{listed.publish_date}|{listed.origin_url}"
                 cached_detail = cache["details"].get(listed.id)
-                if cached_detail and cached_detail.get("signature") == signature and cached_detail.get("title") not in {"通知公告", "新闻公告", "信息公开"}:
+                if cached_detail and cached_detail.get("signature") == signature and cached_detail.get("title") not in GENERIC_DETAIL_TITLES:
                     detail = cached_detail
                 else:
                     try:
                         response = client.get(listed.origin_url)
+                        if is_access_restricted(response.text):
+                            warnings.append(f"详情跳过 {listed.origin_url}: 仅限校内地址访问")
+                            continue
                         content, detail_date, attachments, detail_title = parse_detail(response.text, response.url, listed.title)
                         detail = {"signature": signature, "cleanContent": content, "publishDate": detail_date, "attachments": attachments, "title": detail_title}
                         cache["details"][listed.id] = detail

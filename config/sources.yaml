@@ -49,6 +49,19 @@ sources:
       - https://cse.seu.edu.cn/xshd_53564/list.htm
     identities: [undergraduate, graduate, freshman]
     enabled: true
+  - id: seu-rwxy
+    name: 人文学院
+    group: 二级学院
+    homepage: https://rwxy.seu.edu.cn/
+    column_urls:
+      - https://rwxy.seu.edu.cn/12623/list.htm
+      - https://rwxy.seu.edu.cn/12624/list.htm
+      - https://rwxy.seu.edu.cn/12621/list.htm
+      - https://rwxy.seu.edu.cn/yjspy/list.htm
+      - https://rwxy.seu.edu.cn/yjszs/list.htm
+    identities: [undergraduate, graduate, freshman]
+    allow_external: false
+    enabled: true
   - id: seu-cis
     name: 海外教育学院
     group: 公共服务

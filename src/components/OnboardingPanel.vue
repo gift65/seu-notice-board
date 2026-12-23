@@ -21,7 +21,7 @@ const identities: IdentityPreset[] = [
     title: '本科生',
     description: '选课、奖学金、竞赛',
     icon: '$school',
-    sources: ['seu-jwc', 'seu-cse', 'seu-me', 'seu-automation', 'seu-radio'],
+    sources: ['seu-jwc', 'seu-cse', 'seu-rwxy', 'seu-me', 'seu-automation', 'seu-radio'],
     categories: [
       'course_selection',
       'exam',
@@ -36,7 +36,7 @@ const identities: IdentityPreset[] = [
     title: '研究生',
     description: '讲座、科研、毕业',
     icon: '$flask',
-    sources: ['seu-gs', 'seu-yzb', 'seu-cse', 'seu-radio'],
+    sources: ['seu-gs', 'seu-yzb', 'seu-cse', 'seu-rwxy', 'seu-radio'],
     categories: ['academic_lecture', 'research', 'graduation', 'internship_job', 'abroad'],
   },
   {

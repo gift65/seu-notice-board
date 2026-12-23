@@ -9,31 +9,31 @@
     "key": "exam",
     "name": "考试安排",
     "description": "期末、补考、缓考、四六级",
-    "noticeCount": 25
+    "noticeCount": 27
   },
   {
     "key": "scholarship",
     "name": "奖学金",
     "description": "申请、评审、公示、助学金",
-    "noticeCount": 72
+    "noticeCount": 84
   },
   {
     "key": "academic_lecture",
     "name": "学术讲座",
     "description": "报告、讲座、研讨会",
-    "noticeCount": 70
+    "noticeCount": 71
   },
   {
     "key": "campus_event",
     "name": "校园活动",
     "description": "文化活动、社团、文体赛事",
-    "noticeCount": 10
+    "noticeCount": 12
   },
   {
     "key": "enrollment",
     "name": "招生信息",
     "description": "本科生、研究生、留学生招生",
-    "noticeCount": 44
+    "noticeCount": 51
   },
   {
     "key": "course_info",
@@ -45,13 +45,13 @@
     "key": "graduation",
     "name": "毕业相关",
     "description": "论文、答辩、学位授予、离校",
-    "noticeCount": 76
+    "noticeCount": 84
   },
   {
     "key": "internship_job",
     "name": "实习就业",
     "description": "实习、招聘、宣讲会",
-    "noticeCount": 28
+    "noticeCount": 29
   },
   {
     "key": "library",
@@ -63,13 +63,13 @@
     "key": "admin",
     "name": "行政通知",
     "description": "综合行政、办公室、院系管理",
-    "noticeCount": 168
+    "noticeCount": 189
   },
   {
     "key": "research",
     "name": "科研通知",
     "description": "科研项目、基金申请",
-    "noticeCount": 62
+    "noticeCount": 66
   },
   {
     "key": "competition",
@@ -81,7 +81,7 @@
     "key": "abroad",
     "name": "国际交流",
     "description": "交换生、留学项目",
-    "noticeCount": 18
+    "noticeCount": 19
   },
   {
     "key": "party",
@@ -99,6 +99,6 @@
     "key": "other",
     "name": "其他通知",
     "description": "其他校园通知",
-    "noticeCount": 25
+    "noticeCount": 24
   }
 ]

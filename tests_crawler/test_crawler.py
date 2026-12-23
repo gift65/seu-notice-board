@@ -9,7 +9,7 @@ import yaml
 
 from scripts.crawler.analysis import extract_deadlines, rule_analysis
 from scripts.crawler.http import SourceError
-from scripts.crawler.parser import ListedNotice, dedupe_key, parse_detail, parse_list, stable_notice_id
+from scripts.crawler.parser import ListedNotice, dedupe_key, is_access_restricted, parse_detail, parse_list, stable_notice_id
 from scripts.crawler.pipeline import generate_ics, run
 
 
@@ -79,6 +79,14 @@ def test_external_wechat_list_item_is_retained() -> None:
     assert rows[0].publish_date == "2026-12-22"
 
 
+def test_campus_only_page_is_detected_and_generic_title_is_not_used() -> None:
+    html = '''<html><head><title>提示信息</title></head><body><h1>提示信息</h1><div class="wp_articlecontent"><p>提示：您当前ip并非校内地址，该信息仅允许校内地址访问</p></div></body></html>'''
+    assert is_access_restricted(html)
+    assert not is_access_restricted('<div class="wp_articlecontent"><p>公开通知正文，面向校内师生。</p></div>')
+    _, _, _, title = parse_detail(html, "https://rwxy.seu.edu.cn/2026/1203/c71811a591723/page.htm", "研究生学位论文开题及中期考核")
+    assert title == "研究生学位论文开题及中期考核"
+
+
 def full_notice(notice_id: str, source_id: str = "seu-jwc") -> dict:
     return {
         "id": notice_id, "canonicalId": notice_id, "sourceId": source_id, "source": "教务处", "title": "真实缓存通知" + notice_id,
@@ -100,6 +108,34 @@ def prepare_project(tmp_path: Path, count: int = 4) -> None:
     (tmp_path / "public/data/index.json").write_text(json.dumps([{**item, "cleanContent": ""} for item in old]), "utf-8")
     for item in old:
         (details / f"{item['id']}.json").write_text(json.dumps(item), "utf-8")
+
+
+def test_source_skips_external_and_campus_only_items(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    prepare_project(tmp_path, 0)
+    config_path = tmp_path / "config/sources.yaml"
+    config = yaml.safe_load(config_path.read_text("utf-8"))
+    config["sources"][0].update({"id": "seu-rwxy", "name": "人文学院", "homepage": "https://rwxy.seu.edu.cn/", "column_urls": ["https://rwxy.seu.edu.cn/12623/list.htm"], "allow_external": False})
+    config_path.write_text(yaml.safe_dump(config, allow_unicode=True), "utf-8")
+    listing = '''<a title="公开通知" href="/2026/1223/c12623a101/page.htm">公开通知</a><span>2026-12-23</span><a title="校内资料" href="/2026/1223/c12623a102/page.htm">校内资料</a><span>2026-12-23</span><a title="公众号通知" href="https://mp.weixin.qq.com/s/abc123">公众号通知</a><span>2026-12-23</span>'''
+
+    class Client:
+        def __init__(self, *args) -> None: pass
+        def get(self, url: str):
+            if "list2.htm" in url:
+                return type("Response", (), {"url": url, "text": ""})()
+            if "list.htm" in url:
+                return type("Response", (), {"url": url, "text": listing})()
+            if "a102" in url:
+                return type("Response", (), {"url": url, "text": '<h1>提示信息</h1><p>您当前ip并非校内地址，该信息仅允许校内地址访问</p>'})()
+            return type("Response", (), {"url": url, "text": '<h1>公开通知</h1><div class="wp_articlecontent"><p>公开通知正文，请相关师生查阅并按要求办理。</p></div>'})()
+
+    monkeypatch.setattr("scripts.crawler.pipeline.PoliteHttpClient", Client)
+    result = run(tmp_path)
+    rows = json.loads((tmp_path / "public/data/index.json").read_text("utf-8"))
+    assert [row["title"] for row in rows] == ["公开通知"]
+    assert rows[0]["originUrl"] == "https://rwxy.seu.edu.cn/2026/1223/c12623a101/page.htm"
+    assert any("仅限校内地址访问" in warning for warning in result["meta"]["warnings"])
+    assert any("外站链接跳过" in warning for warning in result["meta"]["warnings"])
 
 
 def test_single_source_failure_preserves_cached_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
