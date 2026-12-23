@@ -154,7 +154,7 @@ const mockNoticeFixtures: Array<Omit<NoticeItem, 'categories'>> = [
       <p>${getDate(6)} 至 ${getDate(10)}，每天 9:00-17:00</p>
       
       <h3>领取地点</h3>
-      <p>东区教材中心（学生活动中心一楼）</p>
+      <p>九龙湖教材中心（学生活动中心一楼）</p>
       
       <h3>注意事项</h3>
       <ul>
@@ -311,7 +311,7 @@ const mockNoticeFixtures: Array<Omit<NoticeItem, 'categories'>> = [
       <h3>时间地点</h3>
       <ul>
         <li>时间：${getDate(2)} 14:00-16:00</li>
-        <li>地点：西区图书馆报告厅</li>
+        <li>地点：四牌楼图书馆报告厅</li>
         <li>线上同步：腾讯会议 123-456-789</li>
       </ul>
       
@@ -338,7 +338,7 @@ const mockNoticeFixtures: Array<Omit<NoticeItem, 'categories'>> = [
       
       <h3>时间地点</h3>
       <p>时间：${getDate(1)} 15:00-17:00</p>
-      <p>地点：东区大礼堂</p>
+      <p>地点：九龙湖大礼堂</p>
       
       <h3>入场须知</h3>
       <ul>
@@ -365,7 +365,7 @@ const mockNoticeFixtures: Array<Omit<NoticeItem, 'categories'>> = [
       <h3>论坛主题</h3>
       <p>从多模态模型到科学智能：数据、算法与可信评测。</p>
       <h3>时间地点</h3>
-      <p>${getDate(4)} 14:30，东区水上报告厅。</p>
+      <p>${getDate(4)} 14:30，九龙湖纪忠楼报告厅。</p>
       <h3>议程</h3>
       <ul>
         <li>科学数据基础设施与开放共享</li>
@@ -455,7 +455,7 @@ const mockNoticeFixtures: Array<Omit<NoticeItem, 'categories'>> = [
     originUrl: 'https://www.seu.edu.cn/notice/lecture-007',
     cleanContent: `
       <h3>讲座信息</h3>
-      <p>${getDate(18)} 14:00-16:00，西区学生活动中心礼堂。</p>
+      <p>${getDate(18)} 14:00-16:00，四牌楼学生活动中心礼堂。</p>
       <h3>内容提要</h3>
       <p>从系统需求出发，介绍2.5D/3D封装、Chiplet标准和热管理的最新实践。</p>
       <h3>席位说明</h3>
@@ -691,14 +691,14 @@ const mockNoticeFixtures: Array<Omit<NoticeItem, 'categories'>> = [
       <h3>食堂开放情况</h3>
       <table>
         <tr><th>食堂</th><th>开放时间</th><th>备注</th></tr>
-        <tr><td>东区学生食堂</td><td>7:00-20:00</td><td>正常营业</td></tr>
-        <tr><td>西区学生食堂</td><td>7:00-19:00</td><td>部分窗口</td></tr>
-        <tr><td>南区食堂</td><td>闭餐</td><td>维护中</td></tr>
+        <tr><td>九龙湖学生食堂</td><td>7:00-20:00</td><td>正常营业</td></tr>
+        <tr><td>四牌楼学生食堂</td><td>7:00-19:00</td><td>部分窗口</td></tr>
+        <tr><td>丁家桥食堂</td><td>闭餐</td><td>维护中</td></tr>
       </table>
       
       <h3>浴室开放时间</h3>
-      <p>东区浴室：12:00-22:00</p>
-      <p>西区浴室：14:00-22:00</p>
+      <p>九龙湖浴室：12:00-22:00</p>
+      <p>四牌楼浴室：14:00-22:00</p>
     `,
     attachments: [],
   },
@@ -716,8 +716,8 @@ const mockNoticeFixtures: Array<Omit<NoticeItem, 'categories'>> = [
     cleanContent: `
       <h3>新增充电桩位置</h3>
       <ul>
-        <li>东区教学楼停车场：20个</li>
-        <li>西区图书馆旁：15个</li>
+        <li>九龙湖教学楼停车场：20个</li>
+        <li>四牌楼图书馆旁：15个</li>
         <li>学生宿舍区：15个</li>
       </ul>
       
@@ -747,7 +747,7 @@ const mockNoticeFixtures: Array<Omit<NoticeItem, 'categories'>> = [
     cleanContent: `
       <h3>招聘会信息</h3>
       <p>时间：${getDate(25)} 9:00-16:00</p>
-      <p>地点：东区体育馆</p>
+      <p>地点：九龙湖体育馆</p>
       
       <h3>参会企业（部分）</h3>
       <ul>
@@ -783,7 +783,7 @@ const mockNoticeFixtures: Array<Omit<NoticeItem, 'categories'>> = [
     originUrl: 'https://www.seu.edu.cn/notice/campus-004',
     cleanContent: `
       <h3>体检安排</h3>
-      <p>体检地点为东区校医院，工作日上午7:30-11:00开放。</p>
+      <p>体检地点为九龙湖校医院，工作日上午7:30-11:00开放。</p>
       <h3>注意事项</h3>
       <ul>
         <li>体检前一天清淡饮食，晚22:00后禁食</li>
@@ -803,12 +803,12 @@ const mockNoticeFixtures: Array<Omit<NoticeItem, 'categories'>> = [
     publishDate: getDate(0),
     aiSummary: '部分学生宿舍今天进行供水管网检修，预计晚间恢复，请提前储水。',
     deadline: getDate(0),
-    targetAudience: '东区1号至4号学生宿舍住户',
+    targetAudience: '九龙湖1号至4号学生宿舍住户',
     coreAction: '提前储备必要生活用水',
     originUrl: 'https://www.seu.edu.cn/notice/campus-005',
     cleanContent: `
       <h3>停水范围</h3>
-      <p>东区1号至4号学生宿舍及相邻公共区域。</p>
+      <p>九龙湖1号至4号学生宿舍及相邻公共区域。</p>
       <h3>检修时间</h3>
       <p>${getDate(0)} 13:00-19:00，如提前完成将立即恢复供水。</p>
       <p>检修后短时出现水质浑浊时，请放水数分钟后再使用。</p>
@@ -857,7 +857,7 @@ const mockNoticeFixtures: Array<Omit<NoticeItem, 'categories'>> = [
     originUrl: 'https://www.seu.edu.cn/notice/campus-007',
     cleanContent: `
       <h3>活动时间</h3>
-      <p>${getDate(11)} 13:30-17:00，东区体育馆。</p>
+      <p>${getDate(11)} 13:30-17:00，九龙湖体育馆。</p>
       <h3>现场服务</h3>
       <ul>
         <li>中英文简历诊断</li>
@@ -885,8 +885,8 @@ const mockNoticeFixtures: Array<Omit<NoticeItem, 'categories'>> = [
       <h3>待认领物品</h3>
       <table>
         <tr><th>物品</th><th>拾取地点</th><th>保管点</th></tr>
-        <tr><td>黑色双肩包</td><td>东区图书馆</td><td>东区门岗</td></tr>
-        <tr><td>蓝牙耳机</td><td>西区食堂</td><td>西区保卫值班室</td></tr>
+        <tr><td>黑色双肩包</td><td>九龙湖图书馆</td><td>九龙湖门岗</td></tr>
+        <tr><td>蓝牙耳机</td><td>四牌楼食堂</td><td>四牌楼保卫值班室</td></tr>
         <tr><td>校园卡</td><td>体育场</td><td>综合服务大厅</td></tr>
       </table>
       <p>领取时请说明物品特征，并出示有效证件。</p>

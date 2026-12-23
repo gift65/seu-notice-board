@@ -111,7 +111,7 @@ function scheduleFixture(id: string, overrides: Partial<Action>[] = []): Session
     title: '学术交流会',
     publishDate: '2026-12-01',
     category: '交流',
-    campus: '东校区',
+    campus: '九龙湖校区',
     location: '第一教学楼',
     organizer: '计算机学院',
     speaker: '',

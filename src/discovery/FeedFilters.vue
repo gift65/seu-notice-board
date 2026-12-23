@@ -3,14 +3,14 @@ import { computed } from 'vue'
 import { useCampusPreferences } from '../composables/useCampusPreferences'
 import { dates, labels, type FeedMode, type Filters } from './campus'
 import { weekRange } from './rules'
+import { SEU_CAMPUSES } from './seuCampuses'
 
 const props = defineProps<{ mode: FeedMode; sources: { id: string; name: string }[] }>()
 const filters = defineModel<Filters>({ required: true })
 const { role } = useCampusPreferences()
-const campuses = ['东校区', '西校区', '中校区', '南校区', '北校区', '高新校区']
 const eventFields = {
-  campus: campuses,
-  preferCampus: campuses,
+  campus: SEU_CAMPUSES,
+  preferCampus: SEU_CAMPUSES,
   format: ['线上', '线下', '混合'],
   registration: [
     '尚未开放',

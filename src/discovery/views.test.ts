@@ -195,7 +195,7 @@ const session = {
   publishDate: '2026-12-14',
   category: '讲座',
   mode: '线下',
-  campus: '东校区',
+  campus: '九龙湖校区',
   location: '报告厅',
   organizer: '理学院',
   speaker: '',
@@ -264,8 +264,8 @@ function respond(data: Record<string, unknown> = {}) {
 }
 
 it('keeps uncertain sessions out of the main count and removes only the requested constraint', async () => {
-  const q = '周五15:00后东区讲座'
-  const filters = { category: '讲座', date: '2026-12-18', after: '15:00', campus: '东校区' }
+  const q = '周五15:00后九龙湖讲座'
+  const filters = { category: '讲座', date: '2026-12-18', after: '15:00', campus: '九龙湖校区' }
   const missing = {
     ...activity,
     actionId: '',
@@ -287,7 +287,7 @@ it('keeps uncertain sessions out of the main count and removes only the requeste
   expect(wrapper.get('article').text()).not.toContain('加入日历')
   expect(wrapper.find('img').exists()).toBe(false)
   respond({ query: q, filters: { ...filters, campus: '' } })
-  await wrapper.get('button[aria-label="移除校区：东校区"]').trigger('click')
+  await wrapper.get('button[aria-label="移除校区：九龙湖校区"]').trigger('click')
   await flushPromises()
   const request = network.mock.calls[1]![0]
   expect(request.method).toBe('POST')

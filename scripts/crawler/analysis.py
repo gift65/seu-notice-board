@@ -52,6 +52,7 @@ ACTION_WORDS = re.compile(r"通知|申请|报名|截止|考试|评审|讲座|提
 DEADLINE_CONTEXT = re.compile(r"截止|报名|申请期限|申请时间|提交材料|材料提交|报送|考试时间|举办时间|活动时间|举行时间|受理时间|答辩时间|开放时间|请于|前完成|前提交|前报")
 DATE_PATTERN = re.compile(r"(?:(20\d{2})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日?(?:\s*(?:上午|下午|中午|晚上)?\s*(\d{1,2})[:：时](\d{1,2})?分?)?")
 NUMERIC_DATE = re.compile(r"(20\d{2})[-./](\d{1,2})[-./](\d{1,2})(?:[ T](\d{1,2})[:：](\d{1,2}))?")
+LOCATION_PATTERN = re.compile(r"(?:举办地点|会议地点|活动地点|集合地点|地点)\s*[:：]\s*([^，。；\n]{2,60})")
 
 
 def plain_text(html: str) -> str:
@@ -92,19 +93,35 @@ def infer_audience(title: str, text: str, configured: list[str]) -> str:
     return "校内师生"
 
 
+def extract_location(text: str) -> str:
+    match = LOCATION_PATTERN.search(text[:80000])
+    if not match:
+        return ""
+    return re.sub(r"\s+", " ", match.group(1)).strip()[:60]
+
+
+def append_location(action: str, text: str) -> str:
+    location = extract_location(text)
+    if location and location not in action:
+        action = f"{action} · 地点：{location}"
+    return action[:240]
+
+
 def infer_core_action(title: str, text: str) -> str:
+    action = "查阅通知原文并按说明办理"
     candidates = re.split(r"[。；\n]", text[:6000])
     for sentence in candidates:
         if re.search(r"网上报名|在线报名|系统报名|提交申请材料|提交材料|参加讲座|参加考试|现场报名|网上报名|下载附件|查看附件|办理", sentence):
-            value = re.sub(r"^(?:\d+[.、]|[一二三四五六七八九十]+[、.])\s*", "", sentence).strip()
-            return value[:120]
-    if "讲座" in title or "报告会" in title:
-        return "按通知时间地点参加讲座"
-    if "公示" in title:
-        return "查阅公示内容并按说明反馈意见"
-    if "招聘" in title:
-        return "查阅岗位要求并按规定提交申请"
-    return "查阅通知原文并按说明办理"
+            action = re.sub(r"^(?:\d+[.、]|[一二三四五六七八九十]+[、.])\s*", "", sentence).strip()[:120]
+            break
+    else:
+        if "讲座" in title or "报告会" in title:
+            action = "按通知时间地点参加讲座"
+        elif "公示" in title:
+            action = "查阅公示内容并按说明反馈意见"
+        elif "招聘" in title:
+            action = "查阅岗位要求并按规定提交申请"
+    return append_location(action, text)
 
 
 def summarize(title: str, text: str) -> str:

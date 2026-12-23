@@ -121,8 +121,8 @@ describe('首页动作', () => {
         ...notice,
         noticeId: notice.id,
         id: sessionId,
-        campus: '东校区',
-        location: '东校区第一教学楼',
+        campus: '九龙湖校区',
+        location: '九龙湖校区第一教学楼',
         status: 'active',
         actions: [{ ...action, id: 'c'.repeat(32) }, action],
       },
@@ -140,7 +140,7 @@ describe('首页动作', () => {
     await wrapper.get('button').trigger('click')
     await flushPromises()
     expect(agenda.snapshot.tasks.map((item) => item.actionId)).toEqual([actionId])
-    expect(agenda.snapshot.tasks[0].location).toBe('东校区第一教学楼')
+    expect(agenda.snapshot.tasks[0].location).toBe('九龙湖校区第一教学楼')
     await wrapper.get('button').trigger('click')
     await flushPromises()
     expect(mocks.push).toHaveBeenCalledTimes(2)

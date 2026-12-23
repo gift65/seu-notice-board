@@ -1,6 +1,7 @@
 import type { NoticeItem } from '../types/notice'
 import type { Hit } from './api'
 import type { Action, Session } from '../schedule/api'
+import { extractCampusLocation } from './seuCampuses'
 
 export function noticeHit(notice: NoticeItem, score = 1, reasons: string[] = ['公开通知']): Hit {
   return {
@@ -31,9 +32,10 @@ export function noticeSession(notice: NoticeItem): Session | null {
     verification: 'explicit', status: 'active', evidence: `${point.label}：${point.date}${point.time ? ` ${point.time}` : '（具体时刻未注明）'}`,
     reason: '', previousDate: '', previousTime: '', version: 1, capacityLimited: false, before: point.before ?? false,
   }))
+  const place = extractCampusLocation(notice)
   return {
     ...origin, id, title: notice.title, publishDate: notice.publishDate ?? '', category: notice.categories[0] ?? '',
-    campus: '', location: '', mode: '', organizer: notice.source, speaker: '', cover: '', registration: '',
+    ...place, organizer: notice.source, speaker: '', cover: '', registration: '',
     audience: notice.targetAudience, status: 'active', actions, sources: [origin], updatedAt: notice.metadataUpdatedAt ?? notice.lastCrawl ?? new Date(0).toISOString(),
   }
 }

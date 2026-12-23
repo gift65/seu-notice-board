@@ -10,7 +10,7 @@ test('a compact dashboard survives reload and a keyboard user can return to the 
   await expect(page.locator('.notice-card').first()).toHaveClass(/notice-card--compact/)
   await page.getByRole('button', { name: '摘要卡片' }).click()
   await page.getByRole('button', { name: '展开首页横幅' }).click()
-  await expect(page.getByRole('button', { name: '周五东区的讲座' })).toBeVisible()
+  await expect(page.getByRole('button', { name: '周五九龙湖的讲座' })).toBeVisible()
   await page.getByRole('button', { name: /本周安排/ }).click()
   await expect(
     page.getByRole('group', { name: '按天查看本周安排' }).getByRole('button'),

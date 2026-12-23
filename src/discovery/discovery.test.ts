@@ -232,6 +232,65 @@ it('keeps local notices with general deadlines and selects only compatible feed 
   ])
 })
 
+it('filters by SEU campus and participation mode, and only reorders a preferred campus', async () => {
+  staticData.getIndex.mockResolvedValue([
+    notice({
+      id: '1'.repeat(32),
+      title: '九龙湖线下讲座',
+      coreAction: '参加讲座 · 地点：九龙湖校区纪忠楼报告厅',
+      deadlineOccurrences: [{
+        occurrenceId: '4'.repeat(32), label: '活动开始', date: '2027-06-03', time: '14:00', audience: null,
+      }],
+      publishDate: '2026-07-02',
+    }),
+    notice({
+      id: '2'.repeat(32),
+      title: '四牌楼线上讲座',
+      coreAction: '通过腾讯会议参加',
+      publishDate: '2026-07-03',
+    }),
+    notice({ id: '3'.repeat(32), title: '其他通知', coreAction: '查阅原文', publishDate: '2026-07-01' }),
+  ])
+  const scope = { followed: [], starred: [], read: [], blocked: [] }
+  const query = { mode: 'all' as const, q: '', literal: false, exact: false }
+  const campus = await fetchFeed({ ...query, filters: { campus: '九龙湖校区' } }, scope, signal)
+  expect(campus.total).toBe(1)
+  expect(campus.items.map((item) => item.id)).toEqual(['1'.repeat(32)])
+  expect(campus.items[0]?.session?.location).toBe('九龙湖校区纪忠楼报告厅')
+
+  const online = await fetchFeed({ ...query, filters: { format: '线上' } }, scope, signal)
+  expect(online.items.map((item) => item.id)).toEqual(['2'.repeat(32)])
+
+  const preferred = await fetchFeed(
+    { ...query, filters: { preferCampus: '四牌楼校区' } },
+    scope,
+    signal,
+  )
+  expect(preferred.total).toBe(3)
+  expect(preferred.items[0]?.id).toBe('2'.repeat(32))
+})
+
+it('turns a natural-language campus into a removable feed condition and interpretation', async () => {
+  staticData.getIndex.mockResolvedValue([])
+  const found = await searchNotices({ ...emptySearch(), q: '周五九龙湖的讲座' }, signal)
+  expect(found.interpretation).toContain('校区：九龙湖校区')
+
+  const result = await fetchFeed(
+    { mode: 'search', q: '周五九龙湖的讲座', filters: {}, literal: false, exact: false },
+    { followed: [], starred: [], read: [], blocked: [] },
+    signal,
+  )
+  expect(result.filters.campus).toBe('九龙湖校区')
+  expect(result.filters.keyword ?? '').toBe('')
+
+  const restored = await fetchFeed(
+    { ...result.submitted, filters: { ...result.filters, campus: '' } },
+    { followed: [], starred: [], read: [], blocked: [] },
+    signal,
+  )
+  expect(restored.filters.campus).toBe('')
+})
+
 it('distinguishes missing scheduler records from independent analysis quality', async () => {
   const status = {
     sourceId: 'seu-jwc',

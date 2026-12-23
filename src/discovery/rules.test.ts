@@ -7,10 +7,10 @@ import { makeRule, nextWeekday, publicSearch, readQuery } from './rules'
 describe('campus search routing', () => {
   it('routes people, place and time requests without swallowing bare keywords', () => {
     for (const q of [
-      '周五下午三点后，东区的人工智能讲座',
-      '最近的讲座，最好在西区',
+      '周五下午三点后，九龙湖的人工智能讲座',
+      '最近的讲座，最好在四牌楼',
       '本科生还可以申请的奖学金',
-      '去年大研结题是什么时候',
+      '近期大创或SRTP结题通知',
     ]) {
       expect(isIntentQuery(q)).toBe(true)
     }
@@ -22,6 +22,10 @@ describe('campus search routing', () => {
       before: '24:00',
       campus: '',
     })
+    expect(parseFilters({ campus: '九龙湖', preferCampus: '东校区' })).toEqual({
+      campus: '九龙湖校区',
+      preferCampus: '',
+    })
     expect(() => parseFilters({ after: '18:00', before: '18:00' })).toThrow()
     expect(() => parseFilters({ date: '2026-02-29' })).toThrow()
     expect(() => readQuery({ mode: 'search', q: ['first', 'second'] }, [])).toThrow()
@@ -31,7 +35,7 @@ describe('campus search routing', () => {
     ).toThrow()
   })
   it('keeps a fixed day separate from a weekly rule across a calendar year', () => {
-    const filters = { date: '2026-12-18', after: '15:00', campus: '东校区', keyword: 'AI' }
+    const filters = { date: '2026-12-18', after: '15:00', campus: '九龙湖校区', keyword: 'AI' }
     const fixed = makeRule('activities', filters, false, false)
     const weekly = makeRule('activities', filters, false, true)
     expect(readQuery({ rule: fixed.id }, [fixed]).filters).toEqual(filters)

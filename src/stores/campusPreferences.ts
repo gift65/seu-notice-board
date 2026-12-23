@@ -2,6 +2,7 @@ import { parseLocalDate } from '../utils/date'
 import { isValidNoticeId } from '../utils/validation'
 import { isRecord } from './settingsPersistence'
 import { isSourceId } from './sourceSubscriptions'
+import { normalizeSeuCampus } from '../discovery/seuCampuses'
 
 export interface SavedRule {
   id: string
@@ -39,11 +40,17 @@ function validFilter(key: string, value: unknown): boolean {
 
 export function parseRule(input: unknown): SavedRule | null {
   if (!isRecord(input) || !isValidNoticeId(input.id) || !text(input.label, 80) || !isRecord(input.query) || !Object.hasOwn(input.query, 'mode') || Object.keys(input).some((key) => !['id', 'label', 'query', 'weekday'].includes(key)) || !Object.entries(input.query).every(([key, value]) => validFilter(key, value))) return null
-  const query = input.query as Record<string, string>
+  const query = { ...(input.query as Record<string, string>) }
+  for (const key of ['campus', 'preferCampus'] as const) {
+    if (!query[key]) continue
+    const campus = normalizeSeuCampus(query[key])
+    if (campus) query[key] = campus
+    else delete query[key]
+  }
   if ((query.from && query.to && query.from > query.to) || (query.deadlineFrom && query.deadlineTo && query.deadlineFrom > query.deadlineTo) || (query.after && query.before && query.after >= query.before)) return null
   const { weekday } = input
   if (weekday != null && (typeof weekday !== 'number' || !Number.isInteger(weekday) || weekday < 1 || weekday > 7)) return null
-  return { id: input.id, label: input.label, query: { ...query }, ...(weekday == null ? {} : { weekday }) }
+  return { id: input.id, label: input.label, query, ...(weekday == null ? {} : { weekday }) }
 }
 
 export function parsePreferences(input: unknown): CampusPreferences | null {

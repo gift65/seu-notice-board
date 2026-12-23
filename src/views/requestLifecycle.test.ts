@@ -349,7 +349,7 @@ describe('view request lifecycle', () => {
       },
     })
     wrappers.push(wrapper)
-    const q = '周五下午三点后，东区的人工智能讲座'
+    const q = '周五下午三点后，九龙湖的人工智能讲座'
     await wrapper.get('input').setValue(q)
     await wrapper.get('form').trigger('submit')
     expect(mocks.push).toHaveBeenCalledWith({ path: '/discover', query: { mode: 'search', q } })

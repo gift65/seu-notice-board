@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { mkdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { SEU_CAMPUSES } from '../../src/discovery/seuCampuses'
 
 interface NoticeRow {
   id: string
@@ -62,6 +63,30 @@ async function capture(page: Page, name: string) {
   await expect(snackbar).toHaveCount(0)
   await page.evaluate(() => window.scrollTo(0, 0))
   await page.screenshot({ path: join(artifacts, `${name}.png`), animations: 'disabled' })
+}
+
+async function captureDiscoverControls(page: Page, prefix: string) {
+  const feed = page.getByRole('search', { name: '活动与通知', exact: true })
+  await expect(feed.getByRole('searchbox', { name: '搜活动和通知' })).toHaveAttribute(
+    'placeholder',
+    '例如：周五九龙湖的讲座',
+  )
+  await feed.getByRole('button', { name: '更多筛选', exact: true }).click()
+  for (const [label, name] of [['校区', 'campus'], ['优先校区', 'prefer-campus']] as const) {
+    await feed.getByRole('combobox', { name: label, exact: true }).locator('..').click()
+    await expect(page.getByRole('option')).toHaveText([...SEU_CAMPUSES])
+    await capture(page, `${prefix}-discover-${name}-options`)
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('option')).toHaveCount(0)
+  }
+  await feed.getByRole('button', { name: '搜索示例', exact: true }).click()
+  const examples = page.getByRole('list', { name: '搜索示例', exact: true })
+  await expect(examples).toContainText('周五下午三点后，九龙湖的讲座')
+  await expect(examples).toContainText('近期大创或SRTP结题通知')
+  await expect(examples).not.toContainText(/东区|大研/)
+  await capture(page, `${prefix}-discover-search-examples`)
+  await page.keyboard.press('Escape')
+  await feed.getByRole('button', { name: '更多筛选', exact: true }).click()
 }
 
 async function expectNoOverflow(page: Page) {
@@ -299,6 +324,37 @@ test('校园发现使用本地索引检索、保存规则并展示真实来源',
   await go(page, 'discover')
   await expect(page.locator('.campus-feed article').first()).toBeVisible()
   await expect(page.getByText('加载失败，请稍后重试。', { exact: true })).toHaveCount(0)
+  const feedSearch = page.getByRole('search', { name: '活动与通知', exact: true })
+  await expect(feedSearch.getByRole('searchbox', { name: '搜活动和通知' })).toHaveAttribute(
+    'placeholder',
+    '例如：周五九龙湖的讲座',
+  )
+  const initialTotal = Number(await page.locator('#feed-items strong').textContent())
+  await feedSearch.getByRole('button', { name: '更多筛选', exact: true }).click()
+  await feedSearch.getByRole('combobox', { name: '校区', exact: true }).locator('..').click()
+  await page.getByRole('option', { name: '九龙湖校区', exact: true }).click()
+  await feedSearch.getByRole('button', { name: '应用筛选', exact: true }).click()
+  await expect(page.getByRole('button', { name: '移除校区：九龙湖校区', exact: true })).toBeVisible()
+  const campusTotal = Number(await page.locator('#feed-items strong').textContent())
+  expect(campusTotal).toBeGreaterThan(0)
+  expect(campusTotal).toBeLessThan(initialTotal)
+  await page.getByRole('button', { name: '移除校区：九龙湖校区', exact: true }).click()
+  await expect(page.locator('#feed-items strong')).toHaveText(String(initialTotal))
+
+  await feedSearch.getByRole('button', { name: '更多筛选', exact: true }).click()
+  await feedSearch.getByRole('combobox', { name: '优先校区', exact: true }).locator('..').click()
+  await page.getByRole('option', { name: '四牌楼校区', exact: true }).click()
+  await feedSearch.getByRole('button', { name: '应用筛选', exact: true }).click()
+  await expect(page.getByRole('button', { name: '移除优先校区：四牌楼校区', exact: true })).toBeVisible()
+  await expect(page.locator('#feed-items strong')).toHaveText(String(initialTotal))
+  await page.getByRole('button', { name: '清空条件', exact: true }).click()
+
+  await feedSearch.getByRole('searchbox', { name: '搜活动和通知' }).fill('周五九龙湖的讲座')
+  await feedSearch.getByRole('button', { name: '搜索', exact: true }).click()
+  await expect(page.getByRole('button', { name: '移除校区：九龙湖校区', exact: true })).toBeVisible()
+  await expect(page.locator('.conditions')).not.toContainText('关键词：的')
+  await page.getByRole('button', { name: '移除校区：九龙湖校区', exact: true }).click()
+  await expect(page.getByRole('button', { name: '移除校区：九龙湖校区', exact: true })).toHaveCount(0)
   await go(page, 'discover?mode=search')
   const discoverySearch = page.getByRole('search', { name: '知识检索', exact: true })
   await discoverySearch.getByRole('searchbox', { name: '检索校园通知', exact: true }).fill('本周 讲座')
@@ -316,7 +372,13 @@ test('校园发现使用本地索引检索、保存规则并展示真实来源',
   await expect(page.getByRole('heading', { name: '教务处', exact: true })).toBeVisible()
   await page.getByRole('button', { name: '来源状态', exact: true }).click()
   await expect(page.getByRole('heading', { name: '来源状态', exact: true })).toBeVisible()
-  await expect(page.getByRole('region', { name: '来源状态', exact: true })).toContainText('317')
+  const metaResponse = await page.request.get('data/meta.json')
+  expect(metaResponse.ok()).toBeTruthy()
+  const meta = (await metaResponse.json()) as { noticeCount: number; sourceCount: number }
+  const statusRegion = page.getByRole('region', { name: '来源状态', exact: true })
+  await expect(statusRegion).toContainText(String(meta.sourceCount))
+  await expect(statusRegion).toContainText(String(meta.noticeCount))
+  await expect(statusRegion).toContainText('人文学院')
 })
 
 test('昵称、主题、前台提醒和完整 JSON 备份清除后恢复', async ({ page }) => {
@@ -397,6 +459,7 @@ test('桌面浅色与深色七个页面截图及长标题布局', async ({ page 
         await expect(page.locator('.notice-card').first()).toBeVisible()
       }
       if (name === 'detail') await expect(page.locator('.detail-title')).toBeVisible()
+      if (name === 'discover') await captureDiscoverControls(page, `desktop-${theme}`)
       await expectNoOverflow(page)
       await capture(page, `desktop-${theme}-${name}`)
     }
@@ -449,6 +512,7 @@ test('手机五项底栏、深浅色全页面截图与无横向滚动', async ({
         await expect(page.locator('.notice-card').first()).toBeVisible()
       }
       if (name === 'detail') await expect(page.locator('.detail-title')).toBeVisible()
+      if (name === 'discover') await captureDiscoverControls(page, `mobile-${theme}`)
       await expectNoOverflow(page)
       if (name === 'home') {
         await expect(page.locator('.notice-card').first().boundingBox()).not.toBeNull()

@@ -17,6 +17,13 @@ import type { NoticeCategoryKey, NoticeContentType, NoticeItem } from '../types/
 import { getIndex, getSources } from '../data/staticDataClient'
 import { noticeHit } from './local'
 import { getLocalToday } from '../utils/date'
+import {
+  extractCampusLocation,
+  firstSeuCampus,
+  normalizeSeuCampus,
+  removeSeuCampuses,
+  type SeuCampus,
+} from './seuCampuses'
 
 export interface Search {
   q: string
@@ -160,11 +167,26 @@ function dateOffset(days: number): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
 }
 
-function naturalLanguage(search: Search): { range: [string, string] | null; category: NoticeCategoryKey | ''; q: string; interpretation: string[] } {
+export interface NaturalLanguageOverrides {
+  campus?: string
+  keyword?: string
+}
+
+export function naturalLanguage(search: Search, overrides: NaturalLanguageOverrides = {}): {
+  range: [string, string] | null
+  category: NoticeCategoryKey | ''
+  campus: SeuCampus | ''
+  q: string
+  interpretation: string[]
+} {
   let q = search.q
   let range: [string, string] | null = null
   let category: NoticeCategoryKey | '' = search.category
   const interpretation: string[] = []
+  const detectedCampus = firstSeuCampus(q)
+  if (detectedCampus) q = removeSeuCampuses(q)
+  const campus = overrides.campus === undefined ? detectedCampus : normalizeSeuCampus(overrides.campus)
+  if (campus) interpretation.push(`校区：${campus}`)
   const today = getLocalToday()
   const tomorrow = dateOffset(1)
   const rules: Array<[RegExp, [string, string], string]> = [
@@ -179,18 +201,27 @@ function naturalLanguage(search: Search): { range: [string, string] | null; cate
     ['exam', /考试/], ['competition', /竞赛/], ['graduation', /保研|推免/], ['internship_job', /就业|招聘/],
   ]
   for (const [key, pattern] of topics) if (pattern.test(q)) { category ||= key; interpretation.push(`主题：${key}`); q = q.replace(pattern, ' '); break }
-  return { range, category, q: q.replace(/[，。！？、]/g, ' ').trim(), interpretation }
+  const keyword = overrides.keyword === undefined ? q : overrides.keyword
+  return {
+    range,
+    category,
+    campus,
+    q: keyword.replace(/[，。！？、]/g, ' ').replace(/(?:^|\s)的(?=\s|$)/gu, ' ').replace(/\s+/gu, ' ').trim(),
+    interpretation,
+  }
 }
 
-export async function searchNotices(value: Search, signal: AbortSignal) {
+export async function searchNotices(value: Search, signal: AbortSignal, overrides: NaturalLanguageOverrides = {}) {
   const search = parseSearch(value)
-  const intent = naturalLanguage(search)
+  const intent = naturalLanguage(search, overrides)
   const terms = intent.q.toLowerCase().split(/\s+/).filter(Boolean)
   const all = await getIndex(signal)
   if (signal.aborted) throw new DOMException('请求已取消', 'AbortError')
   const filtered = all.filter((notice) => {
-    const text = `${notice.title} ${notice.source} ${notice.aiSummary} ${notice.preview ?? ''} ${notice.targetAudience}`.toLowerCase()
+    const text = `${notice.title} ${notice.source} ${notice.aiSummary} ${notice.coreAction} ${notice.preview ?? ''} ${notice.targetAudience}`.toLowerCase()
+    const place = extractCampusLocation(notice)
     return terms.every((term) => text.includes(term)) &&
+      (!intent.campus || place.campus === intent.campus || place.location.includes(intent.campus)) &&
       (!search.sourceId || notice.sourceId === search.sourceId) &&
       (!intent.category || notice.categories.includes(intent.category)) &&
       (!search.contentType || notice.contentType === search.contentType) &&

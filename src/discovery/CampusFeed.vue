@@ -77,9 +77,9 @@ const categories = computed(() =>
   [activities, notices].filter((item) => mode.value === 'all' || item.mode === mode.value),
 )
 const examples = [
-  '周五下午三点后，东区的 AI 讲座',
+  '周五下午三点后，九龙湖的讲座',
   '本科生还可以申请的奖学金',
-  '去年大研结题是什么时候',
+  '近期大创或SRTP结题通知',
   '本周末下午三点到五点的讲座',
   '下周截止的奖学金',
   '我收藏过但还没有办理的通知',
@@ -296,7 +296,7 @@ watch(result, async () => {
               autocorrect="off"
               autocapitalize="none"
               spellcheck="false"
-              :placeholder="features.search ? '例如：周五东区的讲座' : '输入关键词'"
+              :placeholder="features.search ? '例如：周五九龙湖的讲座' : '输入关键词'"
               persistent-placeholder
               prepend-inner-icon="$magnify"
               variant="outlined"

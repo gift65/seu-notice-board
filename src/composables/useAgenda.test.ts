@@ -357,7 +357,7 @@ const session: Session = {
   source: '教务处',
   originUrl: 'https://www.seu.edu.cn/notice',
   sourceId: 'jwc',
-  campus: '东校区',
+  campus: '九龙湖校区',
   location: '报告厅',
   category: '讲座',
   organizer: '',

@@ -1,9 +1,10 @@
 import { parseSession, type Session } from '../schedule/api'
 import { getNoticeCategoryName } from '../types/notice'
 import { isDeadlineTime } from '../utils/deadlines'
-import { emptySearch, parseHit, searchNotices, type Hit } from './api'
+import { emptySearch, naturalLanguage, parseHit, searchNotices, type Hit } from './api'
 import { getIndex } from '../data/staticDataClient'
 import { noticeSession } from './local'
+import { extractCampusLocation, normalizeSeuCampus } from './seuCampuses'
 import {
   check,
   day,
@@ -97,6 +98,10 @@ export function parseFilters(raw: Record<string, unknown>) {
     if (!Object.hasOwn(raw, key)) continue
     const value = filterText(raw[key], 160)
     if (value) {
+      if (key === 'campus' || key === 'preferCampus') {
+        filters[key] = normalizeSeuCampus(value)
+        continue
+      }
       if (key === 'sourceId') sourceId(value)
       if (dates.some((name) => name === key)) day(value)
       if (key === 'year') check(/^\d{4}$/.test(value), '请填写四位年份。')
@@ -149,19 +154,45 @@ function parseFeedHit(value: unknown): FeedHit {
 }
 
 export async function fetchFeed(submitted: FeedQuery, scope: Scope, signal: AbortSignal): Promise<FeedResult> {
-  parseFilters(submitted.filters)
+  const suppliedFilters = parseFilters(submitted.filters)
+  const filters = { ...suppliedFilters }
+  const overrides = {
+    campus: Object.hasOwn(suppliedFilters, 'campus')
+      ? suppliedFilters.campus
+      : submitted.literal
+        ? ''
+        : undefined,
+    keyword: Object.hasOwn(suppliedFilters, 'keyword')
+      ? suppliedFilters.keyword
+      : submitted.literal
+        ? submitted.q
+        : undefined,
+  }
   let notices = await getIndex(signal)
   if (submitted.q) {
-    const found = await searchNotices({ ...emptySearch(), q: submitted.q, limit: 50 }, signal)
+    if (!submitted.literal) {
+      const intent = naturalLanguage({ ...emptySearch(), q: submitted.q }, overrides)
+      if (!Object.hasOwn(suppliedFilters, 'campus') && intent.campus) {
+        filters.campus = intent.campus
+      }
+      if (!Object.hasOwn(suppliedFilters, 'keyword') && intent.q) {
+        filters.keyword = intent.q
+      }
+    }
+    const found = await searchNotices(
+      { ...emptySearch(), q: submitted.q, limit: 50 },
+      signal,
+      overrides,
+    )
     const ids = new Set(found.items.map((item) => item.id))
     notices = notices.filter((notice) => ids.has(notice.id))
   }
   const followed = new Set(scope.followed), starred = new Set(scope.starred), read = new Set(scope.read)
   const blocked = scope.blocked.map((word) => word.toLowerCase()).filter(Boolean)
-  const filters = submitted.filters
   let rows = notices.filter((notice) => {
-    const haystack = `${notice.title} ${notice.aiSummary} ${notice.preview ?? ''}`.toLowerCase()
+    const haystack = `${notice.title} ${notice.aiSummary} ${notice.coreAction} ${notice.preview ?? ''}`.toLowerCase()
     const date = filters.date === 'today' ? new Date().toLocaleDateString('sv-SE') : filters.date
+    const place = extractCampusLocation(notice)
     return (!blocked.length || !blocked.some((word) => haystack.includes(word))) &&
       (!filters.followed || followed.has(notice.source) || followed.has(notice.sourceId ?? '')) &&
       (!filters.starred || starred.has(notice.source) || starred.has(notice.sourceId ?? '')) &&
@@ -169,6 +200,8 @@ export async function fetchFeed(submitted: FeedQuery, scope: Scope, signal: Abor
       (!filters.sourceId || notice.sourceId === filters.sourceId) &&
       (!filters.audience || notice.targetAudience.includes(filters.audience)) &&
       (!filters.keyword || haystack.includes(filters.keyword.toLowerCase())) &&
+      (!filters.campus || place.campus === filters.campus || place.location.includes(filters.campus)) &&
+      (!filters.format || place.mode === filters.format) &&
       (!date || notice.publishDate === date || notice.deadline === date) &&
       (!filters.from || (notice.publishDate ?? '') >= filters.from) &&
       (!filters.to || (notice.publishDate ?? '9999') <= filters.to) &&
@@ -179,7 +212,15 @@ export async function fetchFeed(submitted: FeedQuery, scope: Scope, signal: Abor
   })
   if (submitted.mode === 'activities') rows = rows.filter((notice) => noticeSession(notice)?.actions.some((action) => action.kind === 'event'))
   if (submitted.mode === 'notices') rows = rows.filter((notice) => !noticeSession(notice)?.actions.some((action) => action.kind === 'event'))
-  rows = [...rows].sort((a, b) => (b.publishDate ?? '').localeCompare(a.publishDate ?? ''))
+  const preferred = filters.preferCampus
+  rows = [...rows].sort((a, b) => {
+    if (preferred) {
+      const aPreferred = Number(extractCampusLocation(a).campus !== preferred)
+      const bPreferred = Number(extractCampusLocation(b).campus !== preferred)
+      if (aPreferred !== bPreferred) return aPreferred - bPreferred
+    }
+    return (b.publishDate ?? '').localeCompare(a.publishDate ?? '')
+  })
   const offset = submitted.offset ?? 0
   const selected = rows.slice(offset, offset + limit)
   const items = selected.map((notice) => {
@@ -188,7 +229,7 @@ export async function fetchFeed(submitted: FeedQuery, scope: Scope, signal: Abor
     const activity = chosen?.kind === 'event'
     return parseFeedHit({ ...parseHit((awaitableHit(notice))), session, actionId: chosen?.id ?? '', kind: activity ? 'activity' : 'notice', category: notice.categories[0] ? getNoticeCategoryName(notice.categories[0]) : '', updated: false, missing: [], summary: notice.aiSummary, stage: chosen?.label ?? '', channel: '官网' })
   })
-  return { submitted, literal: submitted.literal, mode: submitted.mode === 'search' ? 'all' : submitted.mode, filters: parseFilters(submitted.filters), items, pending: [], expanded: [], total: rows.length, pendingTotal: 0, expandedTotal: 0, suggestions: [], truncated: offset + items.length < rows.length }
+  return { submitted: { ...submitted, filters }, literal: submitted.literal, mode: submitted.mode === 'search' ? 'all' : submitted.mode, filters, items, pending: [], expanded: [], total: rows.length, pendingTotal: 0, expandedTotal: 0, suggestions: [], truncated: offset + items.length < rows.length }
 }
 
 function awaitableHit(notice: import('../types/notice').NoticeItem) {

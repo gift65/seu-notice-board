@@ -60,6 +60,13 @@ def test_date_only_deadline_has_no_fake_time() -> None:
     assert notice["deadlineOccurrences"][0]["time"] is None
 
 
+def test_core_action_includes_explicit_location_from_body() -> None:
+    listed = ListedNotice("学术讲座", "https://jwc.seu.edu.cn/2026/1201/c1a2/page.htm", "2026-12-01", "seu-jwc", "教务处", "")
+    notice = rule_analysis(listed, "<p>欢迎师生参加讲座。</p><p>举办地点：九龙湖校区纪忠楼报告厅，请提前入场。</p>")
+    assert "地点：九龙湖校区纪忠楼报告厅" in notice["coreAction"]
+    assert len(notice["coreAction"]) <= 240
+
+
 def test_publish_date_is_not_deadline_without_context() -> None:
     text = "发布时间：2026-12-20。本通知介绍本学期教学工作安排，请师生知悉。"
     assert extract_deadlines(text, "2026-12-20", "a" * 32) == []

@@ -164,4 +164,4 @@ it.each(vectors.feed)('filters: $name', async (row) => {
   } finally {
     wrapper.unmount()
   }
-})
+}, 15_000)

@@ -12,7 +12,7 @@ from xml.etree import ElementTree as ET
 
 import yaml
 
-from .analysis import CATEGORY_DEFINITIONS, enhance_with_llm, plain_text, rule_analysis
+from .analysis import CATEGORY_DEFINITIONS, append_location, enhance_with_llm, plain_text, rule_analysis
 from .http import PoliteHttpClient, SourceError
 from .parser import GENERIC_DETAIL_TITLES, ListedNotice, is_access_restricted, list_page_urls, parse_detail, parse_list
 
@@ -218,6 +218,7 @@ def run(project_root: Path) -> dict[str, Any]:
                 original_listed = ListedNotice(detail.get("title") or listed.title, listed.origin_url, detail.get("publishDate") or listed.publish_date, listed.source_id, listed.source, listed.column_url)
                 notice = rule_analysis(original_listed, detail["cleanContent"])
                 notice = enhance_with_llm(notice, detail["cleanContent"], cache)
+                notice["coreAction"] = append_location(notice["coreAction"], plain_text(detail["cleanContent"]))
                 previous = next((item for item in old_index if item.get("id") == listed.id), None)
                 first_seen = (previous or {}).get("firstSeen") or generated_at
                 notice.update({"cleanContent": detail["cleanContent"], "attachments": detail["attachments"], "firstSeen": first_seen, "lastCrawl": generated_at, "metadataUpdatedAt": generated_at, "contentUpdatedAt": generated_at, "analysisUpdatedAt": generated_at, "preview": plain_text(detail["cleanContent"])[:200]})

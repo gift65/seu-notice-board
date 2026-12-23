@@ -79,7 +79,7 @@ function lecture(key: string, time: string, endTime = ''): Session {
     originUrl: '',
     publishDate: '2026-10-05',
     category: '讲座',
-    campus: '东校区',
+    campus: '九龙湖校区',
     location: '报告厅',
     mode: '线下',
     organizer: '',
@@ -416,7 +416,7 @@ describe('Calendar events', () => {
     ])
     expect(rows.filter((r) => r.text().includes('时间冲突'))).toEqual(rows.slice(0, 2))
     expect(rows[0].text()).toContain('08:00 – 10:00')
-    expect(rows[0].text()).toContain('东校区 · 报告厅')
+    expect(rows[0].text()).toContain('九龙湖校区 · 报告厅')
     expect(rows[3].text()).toContain('已取消')
     expect(rows[3].text()).not.toContain('加入日历')
     expect(wrapper.text()).toContain('具体时段待定')
@@ -431,7 +431,7 @@ describe('Calendar events', () => {
     expect(data).toContain(`UID:session-${early.id}@notifseu`)
     expect(data).toContain('DTSTART:20261031T000000Z\r\nDTEND:20261031T020000Z')
     expect(data).toContain('STATUS:CANCELLED')
-    expect(data).toContain('LOCATION:东校区 · 报告厅')
+    expect(data).toContain('LOCATION:九龙湖校区 · 报告厅')
     expect(data).toContain('DTSTART;VALUE=DATE:20261031')
     expect(data).not.toContain(unverified.id)
   })
