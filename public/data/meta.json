@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-23T21:27:00.928833+08:00",
+  "version": 1,
+  "noticeCount": 317,
+  "sourceCount": 11,
+  "warnings": [
+    "分页跳过 https://seugs.seu.edu.cn/28548/list2.htm: 栏目内容停留在 2022-04-06，疑似旧模板",
+    "分页跳过 https://cse.seu.edu.cn/49469/list2.htm: 栏目内容停留在 2024-11-29，疑似旧模板",
+    "分页跳过 https://automation.seu.edu.cn/24460/list2.htm: https://automation.seu.edu.cn/24460/list2.htm: HTTP 410",
+    "自动化学院 部分栏目失败：https://automation.seu.edu.cn/24460/list.htm: https://automation.seu.edu.cn/24460/list.htm: HTTP 410",
+    "分页跳过 https://radio.seu.edu.cn/1588/list2.htm: 栏目内容停留在 2022-10-05，疑似旧模板"
+  ]
+}

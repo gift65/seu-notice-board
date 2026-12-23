@@ -1,0 +1,511 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NotifSEU//SEU Public Notices//ZH-CN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:东大通知截止事项
+X-WR-TIMEZONE:Asia/Shanghai
+BEGIN:VTIMEZONE
+TZID:Asia/Shanghai
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0800
+TZOFFSETTO:+0800
+TZNAME:CST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:3695c700cd95d6dcd0d59f7e1bde9893@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:报名时间｜2027年暑期剑桥大学圣凯瑟琳学院暑期
+ 课程项目报名通知
+DESCRIPTION:转国际合作处通知，我校即将启动2027年剑桥大
+ 学圣凯瑟琳学院暑期课程项目申请报名工作，现将相关
+ 事项通知如下：。\nhttps://jwc.seu.edu.cn/2026/1223/c71422a595086/
+ page.htm
+URL:https://jwc.seu.edu.cn/2026/1223/c71422a595086/page.htm
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+END:VEVENT
+BEGIN:VEVENT
+UID:625412fd49630bbcbeb7e78256c46cda@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:报名时间｜2027年暑期剑桥大学圣凯瑟琳学院暑期
+ 课程项目报名通知
+DESCRIPTION:转国际合作处通知，我校即将启动2027年剑桥大
+ 学圣凯瑟琳学院暑期课程项目申请报名工作，现将相关
+ 事项通知如下：。\nhttps://jwc.seu.edu.cn/2026/1223/c71422a595086/
+ page.htm
+URL:https://jwc.seu.edu.cn/2026/1223/c71422a595086/page.htm
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+END:VEVENT
+BEGIN:VEVENT
+UID:6e2f1749455630fe4c6ed58911baec5d@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:截止办理｜2027年暑期剑桥大学圣凯瑟琳学院暑期
+ 课程项目报名通知
+DESCRIPTION:转国际合作处通知，我校即将启动2027年剑桥大
+ 学圣凯瑟琳学院暑期课程项目申请报名工作，现将相关
+ 事项通知如下：。\nhttps://jwc.seu.edu.cn/2026/1223/c71422a595086/
+ page.htm
+URL:https://jwc.seu.edu.cn/2026/1223/c71422a595086/page.htm
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+END:VEVENT
+BEGIN:VEVENT
+UID:90f26b35ea16b3648a5ec86e7cb208f4@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:报名时间｜2027年暑期牛津大学伍斯特学院暑期交
+ 流项目报名通知
+DESCRIPTION:转国际合作处通知，我校即将启动2027年牛津大
+ 学伍斯特学院暑期交流项目申请报名工作，现将相关事
+ 项通知如下：。\nhttps://jwc.seu.edu.cn/2026/1223/c71422a595087/pag
+ e.htm
+URL:https://jwc.seu.edu.cn/2026/1223/c71422a595087/page.htm
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+END:VEVENT
+BEGIN:VEVENT
+UID:2270338515e7574a6877a05c049e8aca@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:截止办理｜2027年暑期牛津大学伍斯特学院暑期交
+ 流项目报名通知
+DESCRIPTION:转国际合作处通知，我校即将启动2027年牛津大
+ 学伍斯特学院暑期交流项目申请报名工作，现将相关事
+ 项通知如下：。\nhttps://jwc.seu.edu.cn/2026/1223/c71422a595087/pag
+ e.htm
+URL:https://jwc.seu.edu.cn/2026/1223/c71422a595087/page.htm
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+END:VEVENT
+BEGIN:VEVENT
+UID:d98ae181f4ed41d67f5a0770a6838a2e@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:报名时间｜2027年暑期牛津大学伍斯特学院暑期交
+ 流项目报名通知
+DESCRIPTION:转国际合作处通知，我校即将启动2027年牛津大
+ 学伍斯特学院暑期交流项目申请报名工作，现将相关事
+ 项通知如下：。\nhttps://jwc.seu.edu.cn/2026/1223/c71422a595087/pag
+ e.htm
+URL:https://jwc.seu.edu.cn/2026/1223/c71422a595087/page.htm
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+END:VEVENT
+BEGIN:VEVENT
+UID:3d7c978e6a6277c3266323871b299076@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:报名时间｜关于开展东南大学2027年“力行计划”
+ 基层就业专项社会实践报名工作的通知
+DESCRIPTION:为响应党和国家号召，引导和鼓励更多优秀青
+ 年学子到基层工作，让基层成为高校毕业生成长成才的
+ 重要舞台，着力增强基层就业价值引领和本领锻造，推
+ 动广大青年学子在…\nhttps://radio.seu.edu.cn/2026/1222/c19216a59
+ 4924/page.htm
+URL:https://radio.seu.edu.cn/2026/1222/c19216a594924/page.htm
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+END:VEVENT
+BEGIN:VEVENT
+UID:bbf8ed35c3ad3c17d89168b28e1ee9c3@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:截止办理｜2027-2028学年牛津大学奥利尔学院访学生
+ 项目报名通知
+DESCRIPTION:转国际合作处通知，我校即将启动2027-2028学年
+ 牛津大学奥利尔学院访学生项目报名工作，现将相关事
+ 项通知如下：。\nhttps://jwc.seu.edu.cn/2026/1221/c71422a594869/pag
+ e.htm
+URL:https://jwc.seu.edu.cn/2026/1221/c71422a594869/page.htm
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+END:VEVENT
+BEGIN:VEVENT
+UID:a644889c489067d8a44d43a55f4ec701@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:截止办理｜2027-2028学年牛津大学奥利尔学院访学生
+ 项目报名通知
+DESCRIPTION:转国际合作处通知，我校即将启动2027-2028学年
+ 牛津大学奥利尔学院访学生项目报名工作，现将相关事
+ 项通知如下：。\nhttps://jwc.seu.edu.cn/2026/1221/c71422a594869/pag
+ e.htm
+URL:https://jwc.seu.edu.cn/2026/1221/c71422a594869/page.htm
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+END:VEVENT
+BEGIN:VEVENT
+UID:2d4c761e245b17633f60cb2c1698c968@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:截止办理｜2026-2027学年春季学期课程（含辅修）预
+ 选及重修（含及格重修）选课通知
+DESCRIPTION:10:00开放选课系统供同学们熟悉春季学期课程，
+ 在此之前登录选课系统，提示“您不在本次选课名单中
+ ”为正常情况。\nhttps://jwc.seu.edu.cn/2026/1216/c71422a594538/pag
+ e.htm
+URL:https://jwc.seu.edu.cn/2026/1216/c71422a594538/page.htm
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+END:VEVENT
+BEGIN:VEVENT
+UID:29df7cb49d0edc8c5714f2069ecffeda@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:考试或答辩时间｜2026-2027学年秋季学期智慧树平台
+ MOOC《走进故宫》《创新创业与管理基础》课程学习及考
+ 试进度核对（更新至12月21日）
+DESCRIPTION:友情提醒：这两门课程学习时间至12月13日截止
+ ，12月14日至12月27日为考试时间，请同学们注意在规定
+ 时间内完成学习、考试。\nhttps://jwc.seu.edu.cn/2026/1202/c7142
+ 2a591601/page.htm
+URL:https://jwc.seu.edu.cn/2026/1202/c71422a591601/page.htm
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+END:VEVENT
+BEGIN:VEVENT
+UID:f54595ca6ac8dbacfdf4abeb6e547b27@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:考试或答辩时间｜2026-2027学年秋季学期智慧树平台
+ MOOC《走进故宫》《创新创业与管理基础》课程学习及考
+ 试进度核对（更新至12月21日）
+DESCRIPTION:友情提醒：这两门课程学习时间至12月13日截止
+ ，12月14日至12月27日为考试时间，请同学们注意在规定
+ 时间内完成学习、考试。\nhttps://jwc.seu.edu.cn/2026/1202/c7142
+ 2a591601/page.htm
+URL:https://jwc.seu.edu.cn/2026/1202/c71422a591601/page.htm
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+END:VEVENT
+BEGIN:VEVENT
+UID:6b628badd19ec02e362e77144cfaa31b@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:考试或答辩时间｜2026-2027学年秋季学期智慧树平台
+ MOOC《走进故宫》《创新创业与管理基础》课程学习及考
+ 试进度核对（更新至12月21日）
+DESCRIPTION:友情提醒：这两门课程学习时间至12月13日截止
+ ，12月14日至12月27日为考试时间，请同学们注意在规定
+ 时间内完成学习、考试。\nhttps://jwc.seu.edu.cn/2026/1202/c7142
+ 2a591601/page.htm
+URL:https://jwc.seu.edu.cn/2026/1202/c71422a591601/page.htm
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+END:VEVENT
+BEGIN:VEVENT
+UID:6053f8eb5fb117967564e18a08f0b583@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:截止办理｜关于开展 2026-2027 学年家庭经济困难研
+ 究生寒假返乡路费补助工作的通知
+DESCRIPTION:为让我校家庭经济困难研究生尽早安排寒假返
+ 乡事宜，学校现开展研究生寒假。\nhttps://me.seu.edu.cn/2025
+ /1206/c1382a593785/page.htm
+URL:https://me.seu.edu.cn/2025/1206/c1382a593785/page.htm
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+END:VEVENT
+BEGIN:VEVENT
+UID:2bab3982af63f12eade45058671a6a40@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:活动开始｜【全体在籍研究生】关于填报2026年研
+ 究生综合素质信息系统的通知
+DESCRIPTION:为进一步了解所有同学研究生学业科研工作开
+ 展状况及成效，现开放研究生综合素质信息系统，对所
+ 有学科竞赛获奖、荣誉情况、创新创业实践及承担活动
+ 等进行登记。\nhttps://radio.seu.edu.cn/2025/1202/c19216a591843/page
+ .htm
+URL:https://radio.seu.edu.cn/2025/1202/c19216a591843/page.htm
+DTSTART;TZID=Asia/Shanghai:20261213T170000
+DTEND;TZID=Asia/Shanghai:20261213T170000
+END:VEVENT
+BEGIN:VEVENT
+UID:5622035911e7ea25584856de80c14303@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:报名截止｜2027年加拿大阿尔伯塔大学科研实习项
+ 目的申请报名通知（CSC资助）
+DESCRIPTION:根据国家留学网发布的《2027年加拿大阿尔伯塔
+ 大学本科生实习合作奖学金遴选通知》，我校面向2024级
+ （五年制2023级）在籍在校本科生开放该项目申请。\nhttp
+ s://jwc.seu.edu.cn/2026/1124/c71422a590616/page.htm
+URL:https://jwc.seu.edu.cn/2026/1124/c71422a590616/page.htm
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+END:VEVENT
+BEGIN:VEVENT
+UID:8409e50bbedee8994868dc4dd6b8c63e@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:报名时间｜2027年加拿大阿尔伯塔大学科研实习项
+ 目的申请报名通知（CSC资助）
+DESCRIPTION:根据国家留学网发布的《2027年加拿大阿尔伯塔
+ 大学本科生实习合作奖学金遴选通知》，我校面向2024级
+ （五年制2023级）在籍在校本科生开放该项目申请。\nhttp
+ s://jwc.seu.edu.cn/2026/1124/c71422a590616/page.htm
+URL:https://jwc.seu.edu.cn/2026/1124/c71422a590616/page.htm
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+END:VEVENT
+BEGIN:VEVENT
+UID:c01483d4c8161e011f84a85505ac7dd2@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:材料提交｜【研】关于做好2023级直博生、2024级（
+ 秋季）博士生中期考核工作的通知
+DESCRIPTION:提交考核表截止时间2027年1月15日前。\nhttps://me.
+ seu.edu.cn/2026/1124/c68736a590627/page.htm
+URL:https://me.seu.edu.cn/2026/1124/c68736a590627/page.htm
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+END:VEVENT
+BEGIN:VEVENT
+UID:1903c5fc3dafea0f953f1a3e519484a5@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:截止办理｜【研究生】关于发放2026-2027学年家庭经
+ 济困难研究生冬衣补助的通知
+DESCRIPTION:为了进一步做好家庭经济困难研究生资助工作
+ ，让家庭经济困难研究生能够度过一个温暖如春的冬季
+ ，学校将开展2026-2027学年家庭经济困难研究生冬衣补助
+ 发放…\nhttps://radio.seu.edu.cn/2026/1118/c19216a589855/page.htm
+URL:https://radio.seu.edu.cn/2026/1118/c19216a589855/page.htm
+DTSTART;TZID=Asia/Shanghai:20261122T170000
+DTEND;TZID=Asia/Shanghai:20261122T170000
+END:VEVENT
+BEGIN:VEVENT
+UID:506f1700455c52e5999a86d2099aad38@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:截止办理｜关于公示东南大学“42教研室奖学金”
+ 拟推荐名单的通知
+DESCRIPTION:关于评选东南大学“42教研室奖学金”的通知。
+ \nhttps://radio.seu.edu.cn/2026/1113/c19216a589469/page.htm
+URL:https://radio.seu.edu.cn/2026/1113/c19216a589469/page.htm
+DTSTART;VALUE=DATE:20261113
+DTEND;VALUE=DATE:20261114
+END:VEVENT
+BEGIN:VEVENT
+UID:8465b0f0ab91e3cb8c839ef0af183196@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:截止办理｜关于公示东南大学“42教研室奖学金”
+ 拟推荐名单的通知
+DESCRIPTION:关于评选东南大学“42教研室奖学金”的通知。
+ \nhttps://radio.seu.edu.cn/2026/1113/c19216a589469/page.htm
+URL:https://radio.seu.edu.cn/2026/1113/c19216a589469/page.htm
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261116
+END:VEVENT
+BEGIN:VEVENT
+UID:17d0122551d30791c1822040f34ab1b1@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:截止办理｜【南京校区】2027届毕业生就业推荐表
+ 注册和三方协议签约通知
+DESCRIPTION:生源上报成功后，学生登录东南大学就业信息
+ 网（https://career.seu.edu.cn/）“办事大厅”-“推荐表注册
+ ”，登录91job“就业手续…\nhttps://radio.seu.edu.cn/2021/1009/c
+ 19216a541569/page.htm
+URL:https://radio.seu.edu.cn/2021/1009/c19216a541569/page.htm
+DTSTART;TZID=Asia/Shanghai:20261013T120000
+DTEND;TZID=Asia/Shanghai:20261013T120000
+END:VEVENT
+BEGIN:VEVENT
+UID:c0f9fca0a4310d68a7392e7020dd7228@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:截止办理｜【研究生】关于发放2026—2027学年家庭
+ 经济困难研究生医保补助的通知
+DESCRIPTION:为进一步做好家庭经济困难研究生资助工作，
+ 提高家庭经济困难研究生医疗水平，结合江苏省各城市
+ 关于大学生医保政策，学校将开展 2026-2027 学年家庭经
+ 济…\nhttps://radio.seu.edu.cn/2026/1109/c19216a588983/page.htm
+URL:https://radio.seu.edu.cn/2026/1109/c19216a588983/page.htm
+DTSTART;TZID=Asia/Shanghai:20261112T170000
+DTEND;TZID=Asia/Shanghai:20261112T170000
+END:VEVENT
+BEGIN:VEVENT
+UID:d809e20d1eff287581944ce32b445d6b@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:截止办理｜关于公示信息学院 2026 年度四星志愿者
+ 拟认定名单的通知
+DESCRIPTION:根据《关于开展东南大学 2026 年度星级志愿者
+ 认定工作的通知》要求，本着公平、公正、公开的原则
+ ，经学生自愿申请、提交相关佐证材料，学院团委对申
+ 报学生资…\nhttps://radio.seu.edu.cn/2025/1024/c19216a588417/page.ht
+ m
+URL:https://radio.seu.edu.cn/2025/1024/c19216a588417/page.htm
+DTSTART;VALUE=DATE:20261102
+DTEND;VALUE=DATE:20261103
+END:VEVENT
+BEGIN:VEVENT
+UID:2224dc2b8fc0e1daa7e3591f71ca7a68@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:截止办理｜关于公示信息学院 2026 年度四星志愿者
+ 拟认定名单的通知
+DESCRIPTION:根据《关于开展东南大学 2026 年度星级志愿者
+ 认定工作的通知》要求，本着公平、公正、公开的原则
+ ，经学生自愿申请、提交相关佐证材料，学院团委对申
+ 报学生资…\nhttps://radio.seu.edu.cn/2025/1024/c19216a588417/page.ht
+ m
+URL:https://radio.seu.edu.cn/2025/1024/c19216a588417/page.htm
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261107
+END:VEVENT
+BEGIN:VEVENT
+UID:add188db98b078bdf748cc5775cc7682@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:截止办理｜关于公示信息学院 2026 年度四星志愿者
+ 拟认定名单的通知
+DESCRIPTION:根据《关于开展东南大学 2026 年度星级志愿者
+ 认定工作的通知》要求，本着公平、公正、公开的原则
+ ，经学生自愿申请、提交相关佐证材料，学院团委对申
+ 报学生资…\nhttps://radio.seu.edu.cn/2025/1024/c19216a588417/page.ht
+ m
+URL:https://radio.seu.edu.cn/2025/1024/c19216a588417/page.htm
+DTSTART;TZID=Asia/Shanghai:20261106T170000
+DTEND;TZID=Asia/Shanghai:20261106T170000
+END:VEVENT
+BEGIN:VEVENT
+UID:c90101728939e391a22bef6c2136f0e5@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:截止办理｜【研究生】关于公示信息学院2026-2027学
+ 年秋学期教育基金会奖助学金（研究生）拟推荐名单的
+ 通知
+DESCRIPTION:根据《关于信息学院2026-2027学年秋学期教育基
+ 金会奖助学金（研究生）评审工作的通知》，结合评定
+ 细则，按照“公开、公平、公正”的原则评审，经个人
+ 申报…\nhttps://radio.seu.edu.cn/2026/1023/c19216a587359/page.htm
+URL:https://radio.seu.edu.cn/2026/1023/c19216a587359/page.htm
+DTSTART;VALUE=DATE:20261023
+DTEND;VALUE=DATE:20261024
+END:VEVENT
+BEGIN:VEVENT
+UID:b25cec99c19be278681128309aa75500@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:截止办理｜【研究生】关于公示信息学院2026-2027学
+ 年秋学期教育基金会奖助学金（研究生）拟推荐名单的
+ 通知
+DESCRIPTION:根据《关于信息学院2026-2027学年秋学期教育基
+ 金会奖助学金（研究生）评审工作的通知》，结合评定
+ 细则，按照“公开、公平、公正”的原则评审，经个人
+ 申报…\nhttps://radio.seu.edu.cn/2026/1023/c19216a587359/page.htm
+URL:https://radio.seu.edu.cn/2026/1023/c19216a587359/page.htm
+DTSTART;VALUE=DATE:20261025
+DTEND;VALUE=DATE:20261026
+END:VEVENT
+BEGIN:VEVENT
+UID:2c5b578efaddccfa1aee132e99f684b6@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:材料提交｜东南大学2027年少数民族高层次骨干人
+ 才计划硕士研究生招生说明
+DESCRIPTION:在上述地区工作满3年以上、报名时仍在当地工
+ 作的汉族考生。\nhttps://yzb.seu.edu.cn/2026/1014/c6676a586006/page
+ .htm
+URL:https://yzb.seu.edu.cn/2026/1014/c6676a586006/page.htm
+DTSTART;TZID=Asia/Shanghai:20261008T090000
+DTEND;TZID=Asia/Shanghai:20261008T090000
+END:VEVENT
+BEGIN:VEVENT
+UID:07c725d6ff31eeb6e5869295d8366b66@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:报名截止｜东南大学2027年少数民族高层次骨干人
+ 才计划硕士研究生招生说明
+DESCRIPTION:在上述地区工作满3年以上、报名时仍在当地工
+ 作的汉族考生。\nhttps://yzb.seu.edu.cn/2026/1014/c6676a586006/page
+ .htm
+URL:https://yzb.seu.edu.cn/2026/1014/c6676a586006/page.htm
+DTSTART;VALUE=DATE:20261015
+DTEND;VALUE=DATE:20261016
+END:VEVENT
+BEGIN:VEVENT
+UID:c8a4ce717fd7a81b74584555a4fe1fc6@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:材料提交｜东南大学2027年少数民族高层次骨干人
+ 才计划硕士研究生招生说明
+DESCRIPTION:在上述地区工作满3年以上、报名时仍在当地工
+ 作的汉族考生。\nhttps://yzb.seu.edu.cn/2026/1014/c6676a586006/page
+ .htm
+URL:https://yzb.seu.edu.cn/2026/1014/c6676a586006/page.htm
+DTSTART;TZID=Asia/Shanghai:20261021T220000
+DTEND;TZID=Asia/Shanghai:20261021T220000
+END:VEVENT
+BEGIN:VEVENT
+UID:c8f4b58c5237711e548a354ab1018b4a@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:报名截止｜东南大学2027年少数民族高层次骨干人
+ 才计划硕士研究生招生说明
+DESCRIPTION:在上述地区工作满3年以上、报名时仍在当地工
+ 作的汉族考生。\nhttps://yzb.seu.edu.cn/2026/1014/c6676a586006/page
+ .htm
+URL:https://yzb.seu.edu.cn/2026/1014/c6676a586006/page.htm
+DTSTART;VALUE=DATE:20261024
+DTEND;VALUE=DATE:20261025
+END:VEVENT
+BEGIN:VEVENT
+UID:2927627463ecc7dfc65c5193d46da74f@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:报名时间｜东南大学2027年硕士研究生招生章程
+DESCRIPTION:具体详见《东南大学2027年硕士研究生考试招生
+ 专业目录及参考书目》（以下简称招生目录）。\nhttps://
+ yzb.seu.edu.cn/2026/1008/c6676a585158/page.htm
+URL:https://yzb.seu.edu.cn/2026/1008/c6676a585158/page.htm
+DTSTART;VALUE=DATE:20261009
+DTEND;VALUE=DATE:20261010
+END:VEVENT
+BEGIN:VEVENT
+UID:394466dc0a254bbd2116a5455f57e5c0@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:报名时间｜东南大学2027年硕士研究生招生章程
+DESCRIPTION:具体详见《东南大学2027年硕士研究生考试招生
+ 专业目录及参考书目》（以下简称招生目录）。\nhttps://
+ yzb.seu.edu.cn/2026/1008/c6676a585158/page.htm
+URL:https://yzb.seu.edu.cn/2026/1008/c6676a585158/page.htm
+DTSTART;VALUE=DATE:20261012
+DTEND;VALUE=DATE:20261013
+END:VEVENT
+BEGIN:VEVENT
+UID:7033af5003903a0b755b10b45d1f142e@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:报名时间｜东南大学2027年硕士研究生招生章程
+DESCRIPTION:具体详见《东南大学2027年硕士研究生考试招生
+ 专业目录及参考书目》（以下简称招生目录）。\nhttps://
+ yzb.seu.edu.cn/2026/1008/c6676a585158/page.htm
+URL:https://yzb.seu.edu.cn/2026/1008/c6676a585158/page.htm
+DTSTART;VALUE=DATE:20261015
+DTEND;VALUE=DATE:20261016
+END:VEVENT
+BEGIN:VEVENT
+UID:99868b386ab7d20d00abc69f3d78892b@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:报名时间｜东南大学2027年硕士研究生招生章程
+DESCRIPTION:具体详见《东南大学2027年硕士研究生考试招生
+ 专业目录及参考书目》（以下简称招生目录）。\nhttps://
+ yzb.seu.edu.cn/2026/1008/c6676a585158/page.htm
+URL:https://yzb.seu.edu.cn/2026/1008/c6676a585158/page.htm
+DTSTART;VALUE=DATE:20261024
+DTEND;VALUE=DATE:20261025
+END:VEVENT
+BEGIN:VEVENT
+UID:43c2d0d3e2cf461a115862c5bb8a26b8@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:截止办理｜自动化学院关于2026年暑假社会实践结
+ 项结果的公示
+DESCRIPTION:根据学校通知要求和结项工作安排，经结项答
+ 辩、材料验收和学院评审，现将我院2026年暑假社会实践
+ 结项结果公示如下：。\nhttps://automation.seu.edu.cn/2026/0923/c
+ 32617a584303/page.htm
+URL:https://automation.seu.edu.cn/2026/0923/c32617a584303/page.htm
+DTSTART;VALUE=DATE:20260928
+DTEND;VALUE=DATE:20260929
+END:VEVENT
+BEGIN:VEVENT
+UID:6debd3641a19a4f2990ddbe6659e3f5c@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:报名时间｜东南大学2027年推免专项报名通知
+DESCRIPTION:本次专项报名包括工程硕博士、集成电路专项
+ 班、国优计划、研支团等4个专项。\nhttps://yzb.seu.edu.cn/20
+ 26/0831/c6676a580992/page.htm
+URL:https://yzb.seu.edu.cn/2026/0831/c6676a580992/page.htm
+DTSTART;VALUE=DATE:20260907
+DTEND;VALUE=DATE:20260908
+END:VEVENT
+BEGIN:VEVENT
+UID:d9578ff0117495975e9d8daf650bb1aa@notifseu.local
+DTSTAMP:20261223T212739+0800
+SUMMARY:报名时间｜东南大学2027年推免专项报名通知
+DESCRIPTION:本次专项报名包括工程硕博士、集成电路专项
+ 班、国优计划、研支团等4个专项。\nhttps://yzb.seu.edu.cn/20
+ 26/0831/c6676a580992/page.htm
+URL:https://yzb.seu.edu.cn/2026/0831/c6676a580992/page.htm
+DTSTART;VALUE=DATE:20260908
+DTEND;VALUE=DATE:20260909
+END:VEVENT
+END:VCALENDAR

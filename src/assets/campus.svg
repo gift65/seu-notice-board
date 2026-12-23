@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 240" fill="none">
+  <defs><pattern id="windows" width="18" height="20" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="10" height="13" rx="4" fill="#7fa8ef"/></pattern><g id="tree"><path fill="currentColor" d="M19 0C8 0 4 9 5 17c-12 12-3 32 12 30 24 2 27-22 17-29C36 7 27 0 19 0Z"/><path stroke="#305c9c" stroke-width="1.6" d="M19 14v44m0-23-9-10m9 3 8-8"/></g></defs>
+  <circle cx="430" cy="62" r="43" fill="#ffdb80"/><g fill="#fff" opacity=".88"><path d="M55 76h118c-9-14-25-14-35-10-12-23-45-19-52 3-15-4-25 0-31 7Z"/><path d="M372 95h128c-14-17-32-10-39-10-12-22-47-18-55 4-15-5-25-1-34 6Z"/></g>
+  <path fill="#bad5ff" d="M15 218q60-55 112-40l61-28 58 15 71-27 72 25 55-22q50-38 91-10v109H15Z"/>
+  <path fill="#d9edff" d="M64 145h126v62H64zM369 142h124v65H369z"/><path fill="url(#windows)" d="M72 152h110v51H72zM377 150h108v53H377z"/><path fill="#6689c8" d="M58 140h137v7H58zM363 137h136v7H363z"/>
+  <path fill="#9ebff0" d="M170 154h219v58H170z"/><path fill="#f8fcff" d="M181 148h197v60H181z"/>
+  <path fill="#79a0e7" d="M216 106h126l25 45H191z"/><path fill="#edf6ff" d="M218 103h122v49H218z"/>
+  <path fill="#7299df" d="M220 104a59 59 0 0 1 118 0Z"/><path fill="#a8c8f5" d="M236 104a43 43 0 0 1 86 0Z"/><path fill="#dcecff" d="M253 104a26 26 0 0 1 52 0Z"/>
+  <path stroke="#4d74c1" stroke-width="3" d="M279 44V25m-7 8h14"/><path fill="#517ccf" d="M211 99h137v8H211zM207 146h145v7H207z"/>
+  <path fill="#779bdc" d="M196 154h166v43H196z"/><path stroke="#f7fbff" stroke-width="9" d="M204 153v47m25-47v47m25-47v47m25-47v47m25-47v47m25-47v47m25-47v47"/>
+  <path fill="#f5fbff" d="M186 135h186v20H186zM184 197h190v9H184z"/><path fill="#426bc3" d="M181 132h196v5H181zM179 205h200v5H179z"/>
+  <text x="279" y="149" font-size="15" font-family="serif" font-weight="700" text-anchor="middle" letter-spacing="5" fill="#3155a7">东南大学</text>
+  <path fill="#74bcbf" d="M22 219q34-36 61-21 28-32 55 4l52-3 57 12 72-15 57 9 53-14 75 15 42-5v39H22Z"/>
+  <use href="#tree" x="90" y="158" color="#69c8bd"/><use href="#tree" x="137" y="166" color="#4db2b7"/><use href="#tree" x="391" y="163" color="#88d3b5"/><use href="#tree" x="438" y="153" color="#3aa9ae"/>
+  <path fill="#608fe0" d="M0 240q50-41 146-23t182-1q62-17 130-5t92-11v40Z"/><path fill="#3f6fc6" d="M0 240q172-17 302-11t248-13v24Z"/><path stroke="#bce7ff" stroke-width="2" d="M188 222h73m-35 8h101m80-12h43m-72 8h41"/>
+</svg>

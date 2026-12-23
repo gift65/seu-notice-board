@@ -1,0 +1,52 @@
+# Logs and generated tooling
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+node_modules/
+dist/
+dist-ssr/
+dist-e2e/
+coverage/
+playwright-report/
+test-results/
+tests/artifacts/
+*.local
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Python and crawler cache
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Vite
+.vite
+
+# Local agent artifacts
+.gstack/
+
+# Optional native projects (Web is the supported client)
+android/
+ios/
+.capacitor/
+!mobile/android/
+!mobile/ios/
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
