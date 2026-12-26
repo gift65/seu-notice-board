@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NotifSEU">
+  <rect width="512" height="512" rx="112" fill="#2563eb"/>
+  <path d="M116 326h280v38H116zM144 306h224v24H144zM158 208h196v18H158z" fill="#fff"/>
+  <path d="M174 226h22v80h-22zm71 0h22v80h-22zm71 0h22v80h-22z" fill="#fff"/>
+  <path d="M151 197c14-75 58-113 105-113s91 38 105 113H151zM244 54h24v34h-24z" fill="#fff"/>
+  <circle cx="365" cy="133" r="62" fill="#dbeafe" stroke="#2563eb" stroke-width="12"/>
+  <path d="M365 93a31 31 0 0 0-31 31v25l-13 18h88l-13-18v-25a31 31 0 0 0-31-31zm-13 82a15 15 0 0 0 26 0" fill="#2563eb"/>
+</svg>

@@ -1,0 +1,104 @@
+[
+  {
+    "key": "course_selection",
+    "name": "选课通知",
+    "description": "选课、退课、补选、重修选课",
+    "noticeCount": 3
+  },
+  {
+    "key": "exam",
+    "name": "考试安排",
+    "description": "期末、补考、缓考、四六级",
+    "noticeCount": 27
+  },
+  {
+    "key": "scholarship",
+    "name": "奖学金",
+    "description": "申请、评审、公示、助学金",
+    "noticeCount": 84
+  },
+  {
+    "key": "academic_lecture",
+    "name": "学术讲座",
+    "description": "报告、讲座、研讨会",
+    "noticeCount": 62
+  },
+  {
+    "key": "campus_event",
+    "name": "校园活动",
+    "description": "文化活动、社团、文体赛事",
+    "noticeCount": 12
+  },
+  {
+    "key": "enrollment",
+    "name": "招生信息",
+    "description": "本科生、研究生、留学生招生",
+    "noticeCount": 51
+  },
+  {
+    "key": "course_info",
+    "name": "教学安排",
+    "description": "教学计划、调停课、教室借用",
+    "noticeCount": 4
+  },
+  {
+    "key": "graduation",
+    "name": "毕业相关",
+    "description": "论文、答辩、学位授予、离校",
+    "noticeCount": 86
+  },
+  {
+    "key": "internship_job",
+    "name": "实习就业",
+    "description": "实习、招聘、宣讲会",
+    "noticeCount": 30
+  },
+  {
+    "key": "library",
+    "name": "图书馆通知",
+    "description": "服务、资源、开放时间",
+    "noticeCount": 1
+  },
+  {
+    "key": "admin",
+    "name": "行政通知",
+    "description": "综合行政、办公室、院系管理",
+    "noticeCount": 182
+  },
+  {
+    "key": "research",
+    "name": "科研通知",
+    "description": "科研项目、基金申请",
+    "noticeCount": 64
+  },
+  {
+    "key": "competition",
+    "name": "竞赛通知",
+    "description": "学科竞赛、挑战杯",
+    "noticeCount": 10
+  },
+  {
+    "key": "abroad",
+    "name": "国际交流",
+    "description": "交换生、留学项目",
+    "noticeCount": 19
+  },
+  {
+    "key": "party",
+    "name": "党建团学",
+    "description": "党建、团组织、思政",
+    "noticeCount": 19
+  },
+  {
+    "key": "logistics",
+    "name": "后勤服务",
+    "description": "食堂、宿舍、班车、医疗",
+    "noticeCount": 5
+  },
+  {
+    "key": "other",
+    "name": "其他通知",
+    "description": "其他校园通知",
+    "noticeCount": 24
+  }
+]
