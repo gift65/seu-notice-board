@@ -1,0 +1,23 @@
+{
+  "name": "NotifSEU 东大通知看板",
+  "short_name": "NotifSEU",
+  "description": "浏览东南大学公开通知，查看收藏、日历和个人待办。非东南大学官方平台。",
+  "lang": "zh-CN",
+  "id": "./",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f4f7fb",
+  "background_color": "#f4f7fb",
+  "icons": [
+    { "src": "icons/install-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "icons/install-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "icons/install-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "我的待办", "url": "./#/agenda" },
+    { "name": "我的收藏", "url": "./#/favorites" },
+    { "name": "通知日历", "url": "./#/calendar" },
+    { "name": "校园发现", "url": "./#/discover" }
+  ]
+}
